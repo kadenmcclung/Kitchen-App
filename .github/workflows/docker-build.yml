@@ -18,6 +18,23 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pip-audit
+        run: |
+          python -m pip install pip-audit
+
+      - name: Audit application dependencies
+        run: |
+          python -m pip_audit -r requirements.txt
+
+      - name: Audit development dependencies
+        run: |
+          python -m pip_audit -r requirements-dev.txt
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
