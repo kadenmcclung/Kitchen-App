@@ -7,7 +7,7 @@ on:
     branches: [ "main" ]
 
 permissions:
-  contents: read
+  contents: write
   packages: write
   pull-requests: write
 
@@ -53,6 +53,15 @@ jobs:
       - name: Validate app runtime
         run: |
           docker run --rm ghcr.io/${{ github.repository_owner }}/kitchen-app:latest python main.py test
+
+      - name: Generate Docker Image SBOM
+        uses: anchore/sbom-action@v0.24.3
+        with:
+          image: ghcr.io/${{ github.repository_owner }}/kitchen-app:latest
+          format: cyclonedx-json
+          output-file: sbom.cyclonedx.json
+          artifact-name: kitchen-app-sbom
+          upload-artifact: true
 
       - name: Login to GHCR
         if: github.ref == 'refs/heads/main'
