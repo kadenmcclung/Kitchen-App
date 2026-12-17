@@ -63,6 +63,13 @@ jobs:
           artifact-name: kitchen-app-sbom
           upload-artifact: true
 
+      - name: Scan Docker Image for Vulnerabilities
+        uses: anchore/scan-action@v7
+        with:
+          image: ghcr.io/${{ github.repository_owner }}/kitchen-app:latest
+          fail-build: false
+          output-format: table
+
       - name: Login to GHCR
         if: github.ref == 'refs/heads/main'
         uses: docker/login-action@v3
