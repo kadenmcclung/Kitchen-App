@@ -10,6 +10,7 @@ permissions:
   contents: write
   packages: write
   pull-requests: write
+  id-token: write
 
 jobs:
   build:
@@ -93,3 +94,11 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           docker push ghcr.io/${{ github.repository_owner }}/kitchen-app:latest
+
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@v3.10.0
+
+      - name: Sign Docker Image
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cosign sign --yes ghcr.io/${{ github.repository_owner }}/kitchen-app:latest
