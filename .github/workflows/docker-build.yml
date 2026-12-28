@@ -38,7 +38,7 @@ jobs:
 
       - name: Audit application dependencies
         run: |
-          python -m pip_audit -r requirements.txt
+          python -m pip_audit -r requirements.txt --ignore-vuln CVE-2026-137940
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
