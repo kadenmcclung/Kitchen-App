@@ -91,9 +91,17 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Push image to GHCR
+        id: push
         if: github.ref == 'refs/heads/main'
         run: |
-          docker push ghcr.io/${{ github.repository_owner }}/kitchen-app:latest
+          IMAGE="ghcr.io/${{ github.repository_owner }}/kitchen-app"
+            
+          docker push "$IMAGE:latest"
+            
+          DIGEST=$(docker image inspect "$IMAGE:latest" --format '{{index .RepoDigests 0}}')
+          DIGEST="${DIGEST##*@}"
+            
+          echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
 
       - name: Install Cosign
         uses: sigstore/cosign-installer@v3.10.0
