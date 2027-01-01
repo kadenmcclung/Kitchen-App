@@ -10,7 +10,6 @@ ENV PYTHONPATH=/app
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
-    gcc \
     libgl1 \
     libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
@@ -25,7 +24,11 @@ RUN pip install --no-cache-dir --upgrade pip && \
 COPY . .
 
 # Create db directory inside container
-RUN mkdir -p db
+RUN mkdir -p db && \
+    useradd --create-home --shell /usr/sbin/nologin appuser && \
+    chown -R appuser:appuser /app
+
+USER appuser
 
 # Run Headless
 ENV KIVY_WINDOW=mock
