@@ -6,6 +6,7 @@ __pycache__/
 requirements-dev.txt
 
 venv/
+venv312/
 .env
 
 .git/
